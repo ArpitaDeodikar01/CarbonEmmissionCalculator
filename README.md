@@ -1,5 +1,8 @@
 # CarbonEmmissionCalculator
 DBMS PROJECT
+
+Carbon Emissions Calculator
+A Carbon Emissions Calculator Database helps individuals and organizations calculate their carbon footprint based on their activities like travel, energy consumption, and waste production. It tracks emission factors and generates reports based on user input, helping users identify areas for reducing carbon emissions. The database stores historical data for comparison and supports sustainability initiatives.
 # Let's create the SQL script for Arpita's Carbon Emissions Calculator database
 
 
@@ -101,3 +104,113 @@ Note:
 - Use ENUMs for controlled values in activity_name and category.
 - The activities table uses emission_factors to compute carbon_emission automatically.
 - The ERD should clearly show relationships with crow’s foot notation or appropriate arrows.
+
+
+
+
+#####connection code######
+// Source code is decompiled from a .class file using FernFlower decompiler.
+import java.sql.Connection;
+import java.sql.DriverManager;
+
+public class Main {
+   public Main() {
+   }
+
+   public static void main(String[] var0) {
+      String var1 = "jdbc:mysql://localhost:3306/CarbonEmmissionCalculator";
+      String var2 = "root";
+      String var3 = "root";
+
+      try {
+         Class.forName("com.mysql.cj.jdbc.Driver");
+         Connection var4 = DriverManager.getConnection(var1, var2, var3);
+         System.out.println("Connected!");
+         var4.close();
+      } catch (Exception var5) {
+         System.out.println("Connection failed!");
+         var5.printStackTrace();
+      }
+
+   }
+}
+
+
+
+
+
+
+
+
+
+########FUNCTIONALITIES#######
+
+
+COMMAND TO RUN
+javac -cp .;mysql-connector-j-9.4.0.jar Main.java
+java -cp .;mysql-connector-j-9.4.0.jar Main
+
+Main Menu Functionalities:
+Register New User / Login
+
+Stores user details for tracking individual emissions.
+
+(If you want multi-user support or personalized history)
+
+Add Emission Activity
+
+🚗 Travel (e.g., car, bike, public transport, flight)
+
+🔌 Energy Usage (e.g., electricity, AC, heater usage)
+
+🗑️ Waste Generation (e.g., food waste, plastic use)
+
+➕ You can also add: Water usage, Digital habits, etc.
+
+View Emission History
+
+Show past records (filtered by date, category, etc.)
+
+Helps users track their emissions over time.
+
+Generate Emissions Report
+
+Show total emissions for current month/year
+
+Display category-wise breakdown
+
+Can also include average, min/max, tips to reduce
+
+Compare with Previous Periods
+
+Compare current month vs last month/year.
+
+Useful for seeing improvement.
+
+Update/Delete an Activity Record
+
+Allow correcting any data entry errors
+
+Emission Reduction Tips
+
+Show suggestions based on their habits (e.g., "Carpool to reduce car emissions")
+
+Exit
+
+ Welcome to Carbon Emissions Calculator
+
+    1. Register / Login
+    2. Add Emission Activity
+    3. View Emission History
+    4. Generate Emissions Report
+    5. Compare with Previous Records
+    6. Update or Delete an Activity
+    7. Get Emission Reduction Tips
+    8. Exit
+    Enter your choice: 
+
+
+
+
+
+
